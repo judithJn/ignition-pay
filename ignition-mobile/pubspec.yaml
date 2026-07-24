@@ -37,7 +37,10 @@ dev_dependencies:
     sdk: flutter
   flutter_driver:
     sdk: flutter
-  test: ^1.24.0
+  # `package:test` is intentionally not in dev_dependencies — `flutter_test`
+  # (SDK) covers all uses in this app. Keeping `test: ^1.x` triggers a
+  # `freezed` ↔ `test` ↔ `matcher` version-solver conflict that breaks
+  # `flutter pub get` in CI. See PR #1.
   mockito: ^5.4.4
   mocktail: ^1.0.3
   build_runner: ^2.4.15
